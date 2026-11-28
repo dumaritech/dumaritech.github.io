@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Train your own tiny LLM with MiniMind · Dumari Tech</title>
+<meta name="description" content="Train a 64M-parameter language model from scratch on one rented GPU, in about two hours, for under a dollar.">
+<meta property="og:title" content="Train your own tiny LLM with MiniMind · Dumari Tech"><meta property="og:description" content="Train a 64M-parameter language model from scratch on one rented GPU, in about two hours, for under a dollar.">
+<meta property="og:image" content="https://dumaritech.github.io/assets/og.png">
+<link rel="icon" href="../../assets/avatar.png">
+<style>
+:root{--bg:#F1EDE5;--card:#FBF9F5;--ink:#0E0904;--muted:#6F6A66;--acc:#D9562A;--blue:#2D68FC;--line:#E2DCD1}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
+a{color:var(--acc)}a:hover{text-decoration-thickness:2px}
+.wrap{max-width:760px;margin:0 auto;padding:0 20px}
+header{padding:22px 0 8px}header .wrap{display:flex;align-items:center;gap:12px}
+header img{width:44px;height:44px;border-radius:50%}
+header a.brand{color:var(--ink);text-decoration:none;font-weight:800;font-size:20px;letter-spacing:-.01em}
+header nav{margin-left:auto;display:flex;gap:16px;font-size:15px}header nav a{color:var(--muted);text-decoration:none}
+header nav a:hover{color:var(--ink)}
+h1{font-size:clamp(30px,6vw,42px);line-height:1.12;letter-spacing:-.02em;margin:28px 0 10px}
+h2{font-size:24px;letter-spacing:-.01em;margin:40px 0 8px;padding-top:8px;border-top:1px solid var(--line)}
+h3{font-size:19px;margin:28px 0 6px}
+.lede{font-size:19px;color:var(--muted);margin:0 0 6px}
+.meta{font-size:14px;color:var(--muted);margin-bottom:28px}
+.meta a{color:var(--muted)}
+code{font:14.5px/1.5 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;background:#E9E3D8;padding:.1em .35em;border-radius:5px}
+pre{background:#1B1613;color:#F6EFE6;padding:14px 16px;border-radius:12px;overflow-x:auto}
+pre code{background:none;padding:0;color:inherit}
+blockquote{margin:20px 0;padding:12px 16px;background:var(--card);border-left:4px solid var(--acc);border-radius:0 10px 10px 0}
+blockquote p{margin:0}
+table{width:100%;border-collapse:collapse;margin:16px 0;font-size:15px;display:block;overflow-x:auto}
+th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:700}
+.cards{display:grid;gap:14px;margin:26px 0 40px}
+.card{display:block;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px 20px;text-decoration:none;color:var(--ink)}
+.card:hover{border-color:var(--acc)}
+.card h3{margin:0 0 4px;font-size:20px}.card p{margin:0;color:var(--muted)}
+.card .tag{font-size:13px;color:var(--acc);font-weight:700;margin-bottom:4px}
+.hero{display:flex;gap:22px;align-items:center;margin-top:18px}
+.hero img{width:120px;height:120px;border-radius:50%;flex:none}
+.hero h1{margin:0 0 6px}
+@media(max-width:560px){.hero{flex-direction:column;align-items:flex-start}.hero img{width:96px;height:96px}}
+footer{margin:56px 0 40px;padding-top:18px;border-top:1px solid var(--line);font-size:14px;color:var(--muted)}
+footer a{color:var(--muted)}
+</style></head>
+<body>
+<header><div class="wrap"><img src="../../assets/avatar.png" alt=""><a class="brand" href="../../">Dumari Tech</a>
+<nav><a href="../../">Guides</a><a href="https://www.youtube.com/@dumaritech">YouTube</a></nav></div></header>
+<main class="wrap">
+<h1>Train your own tiny LLM with MiniMind</h1><p class="lede">Train a 64M-parameter language model from scratch on one rented GPU, in about two hours, for under a dollar.</p><p class="meta">Repo: <a href="https://github.com/jingyaogong/minimind">jingyaogong/minimind</a> · Updated 2026-11-28 · From the <a href="https://www.youtube.com/@dumaritech">MiniMind reel</a></p><p>MiniMind is an open-source project that lets you train a small language model (about 64 million parameters) <strong>from scratch</strong>: tokenizer, pretraining, fine-tuning and more, all in plain PyTorch you can read line by line. This guide takes you from zero to chatting with a model you trained yourself.</p>
+<blockquote>
+<p><strong>Honest expectations:</strong> a 64M model is a learning tool, not a ChatGPT replacement. The project's main training data is mostly <strong>Chinese</strong>, so the quick "Zero" model answers best in Chinese and its English is weak. The point is to see every step of how an LLM is made.</p>
+</blockquote>
+<h2>What you need</h2>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Minimum</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>GPU</td>
+<td>One NVIDIA card with ~24 GB, e.g. RTX 3090 / 4090</td>
+<td>The README's timings are for a single RTX 3090. CPU or Apple MPS can run, but far slower.</td>
+</tr>
+<tr>
+<td>Disk</td>
+<td>~5 GB free</td>
+<td>For the two "mini" datasets (1.2 GB + 1.6 GB) plus checkpoints.</td>
+</tr>
+<tr>
+<td>Software</td>
+<td>Python 3.10+, Git</td>
+<td>CUDA-enabled PyTorch for GPU training.</td>
+</tr>
+<tr>
+<td>Time</td>
+<td>~2.3 hours of GPU time</td>
+<td>One epoch of each step, per the README's 3090 estimate.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>No GPU at home?</strong> Rent one by the hour on a community GPU cloud (for example RunPod or Vast.ai) and pick an RTX 3090 or 4090 with a PyTorch template. The README estimates the quick run at about RMB 3 (≈ $0.42) of 3090 rental; check the current hourly price on the site you use, since prices change.</p>
+<h2>Step 1: Get the code</h2>
+<pre><code class="language-bash">git clone --depth 1 https://github.com/jingyaogong/minimind
+cd minimind
+pip install -r requirements.txt
+</code></pre>
+<p>Check that PyTorch sees your GPU:</p>
+<pre><code class="language-bash">python -c &quot;import torch; print(torch.cuda.is_available())&quot;
+</code></pre>
+<p>It should print <code>True</code>. If it prints <code>False</code>, install a CUDA build of PyTorch before training.</p>
+<h2>Step 2 (optional): Try a ready-made model first</h2>
+<p>Want to see what you are about to build? Download the author's trained model and chat with it:</p>
+<pre><code class="language-bash">git clone https://huggingface.co/jingyaogong/minimind-3
+python eval_llm.py --load_from ./minimind-3
+</code></pre>
+<p>Or, if you use Ollama:</p>
+<pre><code class="language-bash">ollama run jingyaogong/minimind-3
+</code></pre>
+<h2>Step 3: Download the training data</h2>
+<p>You only need <strong>two files</strong> for the quick run. Download them from the <a href="https://huggingface.co/datasets/jingyaogong/minimind_dataset/tree/main">MiniMind dataset on Hugging Face</a> (or <a href="https://www.modelscope.cn/datasets/gongjy/minimind_dataset/files">ModelScope</a>) and put them in <code>./dataset/</code>:</p>
+<pre><code class="language-text">./dataset/
+├── pretrain_t2t_mini.jsonl   (1.2 GB)
+└── sft_t2t_mini.jsonl        (1.6 GB)
+</code></pre>
+<p>You do not need the full 10–14 GB files unless you want to reproduce the full model later.</p>
+<h2>Step 4: Pretrain (about 1.2 hours)</h2>
+<p>Pretraining teaches the model language itself by predicting the next token over lots of text.</p>
+<pre><code class="language-bash">cd trainer
+python train_pretrain.py --epochs 1
+</code></pre>
+<p><code>--epochs 1</code> matches the README's timing; the script's default is 2 epochs, which takes twice as long. When it finishes you will have <code>out/pretrain_768.pth</code>. Training stopped halfway? Add <code>--from_resume 1</code> to continue from the last checkpoint.</p>
+<h2>Step 5: Fine-tune to chat (about 1.1 hours)</h2>
+<p>Supervised fine-tuning (SFT) teaches the pretrained model to follow instructions and hold a conversation.</p>
+<pre><code class="language-bash">python train_full_sft.py --epochs 1
+</code></pre>
+<p>It starts from your pretrained weights automatically. This produces <code>out/full_sft_768.pth</code>.</p>
+<h2>Step 6: Talk to your model</h2>
+<p>From the project root:</p>
+<pre><code class="language-bash">python eval_llm.py --weight full_sft
+</code></pre>
+<p>That's your own language model, trained from nothing. Try a few questions and compare its answers with the ready-made model from Step 2.</p>
+<p>Prefer a browser chat window? Install Streamlit and run the web demo:</p>
+<pre><code class="language-bash">pip install streamlit
+cd scripts &amp;&amp; streamlit run web_demo.py
+</code></pre>
+<p>(The web demo needs a Transformers-format model folder copied into <code>./scripts/</code>; see the README.)</p>
+<h2>Where to go next</h2>
+<p>Once the basic run works, the same repo covers the rest of the pipeline, each as its own script in <code>trainer/</code>:</p>
+<ul>
+<li><strong>LoRA</strong>: cheap fine-tuning for a specific domain (<code>train_lora.py</code>), quick enough to try even on CPU.</li>
+<li><strong>Knowledge distillation</strong>: teach the small model from a bigger one.</li>
+<li><strong>DPO</strong>: preference training (RLHF).</li>
+<li><strong>PPO / GRPO / CISPO</strong>: reinforcement learning from AI feedback (needs <code>rlaif.jsonl</code>).</li>
+<li><strong>Tool calling and agentic RL</strong>: the SFT data already mixes in tool-call samples.</li>
+<li><strong>MoE</strong>: a 198M mixture-of-experts version (<code>minimind-3-moe</code>), about 3.2 hours for the same quick run.</li>
+</ul>
+<p>Have more than one GPU? <code>torchrun --nproc_per_node N train_xxx.py</code> trains on N GPUs at once.</p>
+<h2>Troubleshooting</h2>
+<ul>
+<li><strong><code>torch.cuda.is_available()</code> is <code>False</code></strong>: your PyTorch has no CUDA support or the driver is missing. Reinstall PyTorch with the CUDA version that matches your driver.</li>
+<li><strong>Out of memory</strong>: lower the batch size, e.g. <code>python train_pretrain.py --epochs 1 --batch_size 16</code> (defaults: 32 for pretraining, 16 for SFT), or rent a card with more memory.</li>
+<li><strong>Slow downloads in some regions</strong>: use the ModelScope mirror links instead of Hugging Face.</li>
+<li><strong>English answers are nonsense</strong>: expected for the quick Zero model, whose data is mostly Chinese. Try Chinese prompts, or train on your own English data later.</li>
+</ul>
+<h2>Sources</h2>
+<ul>
+<li><a href="https://github.com/jingyaogong/minimind">jingyaogong/minimind on GitHub</a>: README (Quick Start, data introduction, training cost table). Apache-2.0 licensed.</li>
+<li><a href="https://huggingface.co/datasets/jingyaogong/minimind_dataset">MiniMind dataset on Hugging Face</a></li>
+</ul>
+</main>
+<footer class="wrap">Free guides for the repos in Dumari's reels. Not affiliated with the projects covered; check each repo's README for the latest steps.
+<br><a href="../../privacy/">Privacy policy</a> · <a href="../../terms/">Terms</a> · <a href="https://www.youtube.com/@dumaritech">YouTube</a></footer>
+</body></html>

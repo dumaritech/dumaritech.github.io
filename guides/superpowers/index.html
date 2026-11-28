@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Superpowers setup guide · Dumari Tech</title>
+<meta name="description" content="Teach your AI coding agent to plan, test and review like a disciplined engineer, with one install command.">
+<meta property="og:title" content="Superpowers setup guide · Dumari Tech"><meta property="og:description" content="Teach your AI coding agent to plan, test and review like a disciplined engineer, with one install command.">
+<meta property="og:image" content="https://dumaritech.github.io/assets/og.png">
+<link rel="icon" href="../../assets/avatar.png">
+<style>
+:root{--bg:#F1EDE5;--card:#FBF9F5;--ink:#0E0904;--muted:#6F6A66;--acc:#D9562A;--blue:#2D68FC;--line:#E2DCD1}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
+a{color:var(--acc)}a:hover{text-decoration-thickness:2px}
+.wrap{max-width:760px;margin:0 auto;padding:0 20px}
+header{padding:22px 0 8px}header .wrap{display:flex;align-items:center;gap:12px}
+header img{width:44px;height:44px;border-radius:50%}
+header a.brand{color:var(--ink);text-decoration:none;font-weight:800;font-size:20px;letter-spacing:-.01em}
+header nav{margin-left:auto;display:flex;gap:16px;font-size:15px}header nav a{color:var(--muted);text-decoration:none}
+header nav a:hover{color:var(--ink)}
+h1{font-size:clamp(30px,6vw,42px);line-height:1.12;letter-spacing:-.02em;margin:28px 0 10px}
+h2{font-size:24px;letter-spacing:-.01em;margin:40px 0 8px;padding-top:8px;border-top:1px solid var(--line)}
+h3{font-size:19px;margin:28px 0 6px}
+.lede{font-size:19px;color:var(--muted);margin:0 0 6px}
+.meta{font-size:14px;color:var(--muted);margin-bottom:28px}
+.meta a{color:var(--muted)}
+code{font:14.5px/1.5 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;background:#E9E3D8;padding:.1em .35em;border-radius:5px}
+pre{background:#1B1613;color:#F6EFE6;padding:14px 16px;border-radius:12px;overflow-x:auto}
+pre code{background:none;padding:0;color:inherit}
+blockquote{margin:20px 0;padding:12px 16px;background:var(--card);border-left:4px solid var(--acc);border-radius:0 10px 10px 0}
+blockquote p{margin:0}
+table{width:100%;border-collapse:collapse;margin:16px 0;font-size:15px;display:block;overflow-x:auto}
+th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:700}
+.cards{display:grid;gap:14px;margin:26px 0 40px}
+.card{display:block;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px 20px;text-decoration:none;color:var(--ink)}
+.card:hover{border-color:var(--acc)}
+.card h3{margin:0 0 4px;font-size:20px}.card p{margin:0;color:var(--muted)}
+.card .tag{font-size:13px;color:var(--acc);font-weight:700;margin-bottom:4px}
+.hero{display:flex;gap:22px;align-items:center;margin-top:18px}
+.hero img{width:120px;height:120px;border-radius:50%;flex:none}
+.hero h1{margin:0 0 6px}
+@media(max-width:560px){.hero{flex-direction:column;align-items:flex-start}.hero img{width:96px;height:96px}}
+footer{margin:56px 0 40px;padding-top:18px;border-top:1px solid var(--line);font-size:14px;color:var(--muted)}
+footer a{color:var(--muted)}
+</style></head>
+<body>
+<header><div class="wrap"><img src="../../assets/avatar.png" alt=""><a class="brand" href="../../">Dumari Tech</a>
+<nav><a href="../../">Guides</a><a href="https://www.youtube.com/@dumaritech">YouTube</a></nav></div></header>
+<main class="wrap">
+<h1>Superpowers setup guide</h1><p class="lede">Teach your AI coding agent to plan, test and review like a disciplined engineer, with one install command.</p><p class="meta">Repo: <a href="https://github.com/obra/superpowers">obra/superpowers</a> · Updated 2026-11-28 · From the <a href="https://www.youtube.com/@dumaritech">Superpowers reel</a></p><p>Install Superpowers in your AI coding agent with one command, and the agent starts working like a disciplined engineer: it asks before it builds, plans in small steps, writes tests first and reviews its own work.</p>
+<h2>Install</h2>
+<p>In Claude Code, run this inside a session:</p>
+<pre><code class="language-bash">/plugin install superpowers@claude-plugins-official
+</code></pre>
+<p>Then start a fresh session so the skills load. Using another agent? Install it separately for each one:</p>
+<table>
+<thead>
+<tr>
+<th>Agent</th>
+<th>Install</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Claude Code</td>
+<td><code>/plugin install superpowers@claude-plugins-official</code></td>
+</tr>
+<tr>
+<td>Codex app</td>
+<td>Plugins in the sidebar, then the + next to Superpowers</td>
+</tr>
+<tr>
+<td>Codex CLI</td>
+<td><code>/plugins</code>, search <code>superpowers</code>, Install Plugin</td>
+</tr>
+<tr>
+<td>Cursor</td>
+<td><code>/add-plugin superpowers</code> in Agent chat</td>
+</tr>
+<tr>
+<td>Gemini CLI</td>
+<td><code>gemini extensions install https://github.com/obra/superpowers</code></td>
+</tr>
+<tr>
+<td>GitHub Copilot CLI</td>
+<td><code>copilot plugin marketplace add obra/superpowers-marketplace</code>, then <code>copilot plugin install superpowers@superpowers-marketplace</code></td>
+</tr>
+<tr>
+<td>Devin CLI</td>
+<td><code>devin plugins install obra/superpowers</code></td>
+</tr>
+<tr>
+<td>Qwen Code</td>
+<td><code>qwen extensions install obra/superpowers</code></td>
+</tr>
+</tbody>
+</table>
+<p>Other agents (OpenCode, Kimi Code, Pi, Hermes, Antigravity and more) have their own steps in the <a href="https://github.com/obra/superpowers#installation">README</a>.</p>
+<h2>Check it works</h2>
+<p>In a new session, type:</p>
+<pre><code class="language-text">Let's make a react todo list
+</code></pre>
+<p>A working install does not start writing code. It starts the <strong>brainstorming</strong> skill and asks what you actually want first. If it jumps straight into code, restart the session and check the plugin is listed as installed.</p>
+<h2>How it works</h2>
+<p>The skills trigger on their own, in this order. You mostly answer questions and say "go".</p>
+<ol>
+<li><strong>brainstorming</strong>: before any code, it asks what you want and why, then plays it back. Bigger projects get a written design document.</li>
+<li><strong>using-git-worktrees</strong>: after you approve the design, it makes an isolated workspace on a new branch and checks the tests pass.</li>
+<li><strong>writing-plans</strong>: it splits the work into 2–5 minute tasks, each with exact file paths, code and a way to verify it.</li>
+<li><strong>subagent-driven-development</strong> or <strong>executing-plans</strong>: it either sends a fresh subagent per task with a review after each (most thorough), or runs every task in one session with one review at the end (cheapest).</li>
+<li><strong>test-driven-development</strong>: red, green, refactor. Write a failing test, watch it fail, write the minimum code, watch it pass. Code written before its test is deleted.</li>
+<li><strong>requesting-code-review</strong>: between tasks it reviews against the plan; critical issues block progress.</li>
+<li><strong>finishing-a-development-branch</strong>: when tasks are done it re-runs tests and offers merge, PR, keep or discard.</li>
+</ol>
+<p>It is not unusual for the agent to work on its own for a couple of hours without leaving the plan.</p>
+<h2>Your first project</h2>
+<p>Start with something small and real. Describe the outcome, not the code:</p>
+<ul>
+<li>"I want a habit tracker my team can check off every morning."</li>
+<li>"Build a CLI that renames my photos by the date they were taken."</li>
+<li>"Add a dark mode toggle to this site."</li>
+</ul>
+<p>Tips that make the result better:</p>
+<ul>
+<li><strong>Answer its questions fully.</strong> The brainstorm is where you get what you actually want; one-word answers give generic apps.</li>
+<li><strong>Read the spec chunks before you approve.</strong> Changing the design here is cheap; changing code later is not.</li>
+<li><strong>Say "go" only when the plan looks right.</strong> Each task should name its files and how it will be checked.</li>
+<li><strong>Pick the run style.</strong> Subagent-driven is the most thorough; executing-plans is cheaper on tokens.</li>
+</ul>
+<h2>When something goes wrong</h2>
+<p>If a skill fires when it shouldn't, stays silent, or the agent ignores its plan or burns too many tokens, ask your agent:</p>
+<pre><code class="language-text">figure out what went wrong with superpowers in this session
+</code></pre>
+<p>That runs the <strong>diagnosing-superpowers</strong> skill: it reads the session, reports what happened with evidence, and can package a scrubbed bundle for a bug report. Superpowers is MIT licensed and free; for updates, follow the Updating section of the README for your agent.</p>
+<h2>Sources</h2>
+<ul>
+<li><a href="https://github.com/obra/superpowers">obra/superpowers on GitHub</a>: README (installation, basic workflow, skills library)</li>
+<li><a href="https://blog.fsck.com/2025/10/09/superpowers/">Original release announcement</a></li>
+</ul>
+</main>
+<footer class="wrap">Free guides for the repos in Dumari's reels. Not affiliated with the projects covered; check each repo's README for the latest steps.
+<br><a href="../../privacy/">Privacy policy</a> · <a href="../../terms/">Terms</a> · <a href="https://www.youtube.com/@dumaritech">YouTube</a></footer>
+</body></html>
