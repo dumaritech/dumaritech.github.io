@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Craft Anything setup guide · Dumari Tech</title>
+<meta name="description" content="Point Craft Anything at a site you own, let Claude Code rebuild it, and watch it check its own work until it&#x27;s 90% alike.">
+<meta property="og:title" content="Craft Anything setup guide · Dumari Tech"><meta property="og:description" content="Point Craft Anything at a site you own, let Claude Code rebuild it, and watch it check its own work until it&#x27;s 90% alike.">
+<meta property="og:image" content="https://dumaritech.github.io/assets/og.png">
+<link rel="icon" href="../../assets/avatar.png">
+<style>
+:root{--bg:#F1EDE5;--card:#FBF9F5;--ink:#0E0904;--muted:#6F6A66;--acc:#D9562A;--blue:#2D68FC;--line:#E2DCD1}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
+a{color:var(--acc)}a:hover{text-decoration-thickness:2px}
+.wrap{max-width:760px;margin:0 auto;padding:0 20px}
+header{padding:22px 0 8px}header .wrap{display:flex;align-items:center;gap:12px}
+header img{width:44px;height:44px;border-radius:50%}
+header a.brand{color:var(--ink);text-decoration:none;font-weight:800;font-size:20px;letter-spacing:-.01em}
+header nav{margin-left:auto;display:flex;gap:16px;font-size:15px}header nav a{color:var(--muted);text-decoration:none}
+header nav a:hover{color:var(--ink)}
+h1{font-size:clamp(30px,6vw,42px);line-height:1.12;letter-spacing:-.02em;margin:28px 0 10px}
+h2{font-size:24px;letter-spacing:-.01em;margin:40px 0 8px;padding-top:8px;border-top:1px solid var(--line)}
+h3{font-size:19px;margin:28px 0 6px}
+.lede{font-size:19px;color:var(--muted);margin:0 0 6px}
+.meta{font-size:14px;color:var(--muted);margin-bottom:28px}
+.meta a{color:var(--muted)}
+code{font:14.5px/1.5 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;background:#E9E3D8;padding:.1em .35em;border-radius:5px}
+pre{background:#1B1613;color:#F6EFE6;padding:14px 16px;border-radius:12px;overflow-x:auto}
+pre code{background:none;padding:0;color:inherit}
+blockquote{margin:20px 0;padding:12px 16px;background:var(--card);border-left:4px solid var(--acc);border-radius:0 10px 10px 0}
+blockquote p{margin:0}
+table{width:100%;border-collapse:collapse;margin:16px 0;font-size:15px;display:block;overflow-x:auto}
+th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:700}
+.cards{display:grid;gap:14px;margin:26px 0 40px}
+.card{display:block;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px 20px;text-decoration:none;color:var(--ink)}
+.card:hover{border-color:var(--acc)}
+.card h3{margin:0 0 4px;font-size:20px}.card p{margin:0;color:var(--muted)}
+.card .tag{font-size:13px;color:var(--acc);font-weight:700;margin-bottom:4px}
+.hero{display:flex;gap:22px;align-items:center;margin-top:18px}
+.hero img{width:120px;height:120px;border-radius:50%;flex:none}
+.hero h1{margin:0 0 6px}
+@media(max-width:560px){.hero{flex-direction:column;align-items:flex-start}.hero img{width:96px;height:96px}}
+footer{margin:56px 0 40px;padding-top:18px;border-top:1px solid var(--line);font-size:14px;color:var(--muted)}
+footer a{color:var(--muted)}
+</style></head>
+<body>
+<header><div class="wrap"><img src="../../assets/avatar.png" alt=""><a class="brand" href="../../">Dumari Tech</a>
+<nav><a href="../../">Guides</a><a href="https://www.youtube.com/@dumaritech">YouTube</a></nav></div></header>
+<main class="wrap">
+<h1>Craft Anything setup guide</h1><p class="lede">Point Craft Anything at a site you own, let Claude Code rebuild it, and watch it check its own work until it&#x27;s 90% alike.</p><p class="meta">Repo: <a href="https://github.com/storytold/craft-anything">storytold/craft-anything</a> · Updated 2026-12-01 · From the <a href="https://www.youtube.com/@dumaritech">Craft Anything reel</a></p><p>Craft Anything is a free, open-source desktop app (and CLI, and MCP server) that studies a website, app or game, has a coding agent build your own version, then <strong>compares the build with the original and keeps fixing it</strong> until it's close.</p>
+<blockquote>
+<p>Facts below were checked against the repository on December 1, 2026 (★ ~46,500, MIT or Apache-2.0, early alpha). Check the README for the latest version.</p>
+</blockquote>
+<h2>What you get</h2>
+<table>
+<thead>
+<tr>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Workflow</td>
+<td>Study → Build → Check → Ready</td>
+</tr>
+<tr>
+<td>Targets</td>
+<td>Websites, desktop and phone apps, games, files</td>
+</tr>
+<tr>
+<td>Website check</td>
+<td>Screenshots at three widths (desktop, tablet, phone) compared with the original</td>
+</tr>
+<tr>
+<td>Refine loop</td>
+<td>Differences go back to the agent, up to 6 rounds by default; pages need about 90% alike</td>
+</tr>
+<tr>
+<td>Builder</td>
+<td>Claude Code (your own <code>claude</code> install and sign-in). Other agents: built, not yet verified live</td>
+</tr>
+<tr>
+<td>For agents</td>
+<td>320 tools, each a CLI command and an MCP tool</td>
+</tr>
+<tr>
+<td>Platforms</td>
+<td>Installers for Windows, macOS, Linux and FreeBSD (alpha)</td>
+</tr>
+</tbody>
+</table>
+<h2>Use it responsibly</h2>
+<ul>
+<li>Use it on <strong>software you own or are allowed to examine</strong>. A great first project: your own old site (for example a WordPress page) turned into clean code you own.</li>
+<li><strong>Clean room</strong> is the default: it only works from what a visitor sees (screenshots, visible text, layout, colors, fonts), never the site's code. <strong>Deep</strong> mode reads code and is meant for your private use.</li>
+<li>The agent is told <strong>not to copy logos, photos or text</strong> unless you confirm you own them or have permission.</li>
+<li>It never bypasses DRM, logins or anti-cheat.</li>
+</ul>
+<h2>Step 1: Install Claude Code</h2>
+<p>Craft Anything builds with your own Claude Code. Install it with the official installer (<a href="https://code.claude.com">Claude Code docs</a>), then run <code>claude</code> once and sign in.</p>
+<h2>Step 2: Install Craft Anything</h2>
+<p>Download the installer for your OS from the <a href="https://github.com/storytold/craft-anything/releases">Releases page</a>:</p>
+<ul>
+<li><strong>Windows:</strong> <code>craft-anything-&lt;ver&gt;-windows-x64.msi</code> (or <code>arm64</code> for ARM PCs)</li>
+<li><strong>macOS:</strong> <code>craft-anything-&lt;ver&gt;-macos-universal.dmg</code> (signed and notarized)</li>
+<li><strong>Linux:</strong> packages are listed on the Releases page. The Flatpak can't open a browser, which studying websites needs, so pick another package for websites.</li>
+</ul>
+<p>Building from source instead? It needs Rust 1.97+:</p>
+<pre><code class="language-bash">git clone https://github.com/storytold/craft-anything &amp;&amp; cd craft-anything
+cargo run --release -p craft-anything           # desktop app
+cargo install --path apps/craft-anything-cli    # CLI
+craft-anything-cli doctor                       # checks agents and engines
+</code></pre>
+<h2>Step 3: Your first rebuild</h2>
+<ol>
+<li>Open the app. On <strong>"What do you want to make?"</strong> pick <strong>A website</strong>.</li>
+<li>Type the address of a site you own, and say what you want, for example <em>"Recreate this website"</em>.</li>
+<li>Keep <strong>Clean room</strong> on and press <strong>Start</strong>.</li>
+<li>Watch the steps: it captures the original at three screen sizes, Claude Code builds, then the check shows how alike each page is and what still doesn't match.</li>
+<li>When it's <strong>Ready</strong>, open the result or its folder. Ask for changes in the box at the bottom, for example <em>"Add a dark mode"</em>.</li>
+</ol>
+<p>Prefer the terminal?</p>
+<pre><code class="language-bash">craft-anything-cli rebuild https://your-site.com &quot;Recreate this website&quot;
+</code></pre>
+<p>Projects are saved in <code>Documents/Craft Anything</code>. Each one has <code>app/</code> (the generated code) and <code>checks/</code> (every comparison).</p>
+<h2>Heads-up before you run it</h2>
+<ul>
+<li><strong>It's early alpha.</strong> Expect rough edges and file issues on GitHub.</li>
+<li><strong>Installing dependencies runs code.</strong> When the builder runs <code>npm install</code> or <code>cargo build</code>, packages can run their own setup scripts. Craft Anything asks before a new kind of command; use it on projects whose dependencies you trust.</li>
+<li>Building uses your own Claude Code plan or usage.</li>
+</ul>
+<h2>Sources</h2>
+<ul>
+<li><a href="https://github.com/storytold/craft-anything">storytold/craft-anything on GitHub</a>: README, <code>docs/claude-code.md</code>, and <code>crates/ai/src/rebuild</code> (default 6 rounds, 90% check). Dual-licensed MIT / Apache-2.0.</li>
+<li><a href="https://code.claude.com">Claude Code documentation</a></li>
+</ul>
+</main>
+<footer class="wrap">Free guides for the repos in Dumari's reels. Not affiliated with the projects covered; check each repo's README for the latest steps.
+<br><a href="../../privacy/">Privacy policy</a> · <a href="../../terms/">Terms</a> · <a href="https://www.youtube.com/@dumaritech">YouTube</a></footer>
+</body></html>
