@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Nod setup guide · Dumari Tech</title>
+<meta name="description" content="Nod is a free, open-source personal AI agent from the n8n team. It runs errands on real websites (cancel trials, chase invoices, prep calls) and asks before it acts.">
+<meta property="og:title" content="Nod setup guide · Dumari Tech"><meta property="og:description" content="Nod is a free, open-source personal AI agent from the n8n team. It runs errands on real websites (cancel trials, chase invoices, prep calls) and asks before it acts.">
+<meta property="og:image" content="https://dumaritech.github.io/assets/og.png">
+<link rel="icon" href="../../assets/avatar.png">
+<style>
+:root{--bg:#F1EDE5;--card:#FBF9F5;--ink:#0E0904;--muted:#6F6A66;--acc:#D9562A;--blue:#2D68FC;--line:#E2DCD1}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
+a{color:var(--acc)}a:hover{text-decoration-thickness:2px}
+.wrap{max-width:760px;margin:0 auto;padding:0 20px}
+header{padding:22px 0 8px}header .wrap{display:flex;align-items:center;gap:12px}
+header img{width:44px;height:44px;border-radius:50%}
+header a.brand{color:var(--ink);text-decoration:none;font-weight:800;font-size:20px;letter-spacing:-.01em}
+header nav{margin-left:auto;display:flex;gap:16px;font-size:15px}header nav a{color:var(--muted);text-decoration:none}
+header nav a:hover{color:var(--ink)}
+h1{font-size:clamp(30px,6vw,42px);line-height:1.12;letter-spacing:-.02em;margin:28px 0 10px}
+h2{font-size:24px;letter-spacing:-.01em;margin:40px 0 8px;padding-top:8px;border-top:1px solid var(--line)}
+h3{font-size:19px;margin:28px 0 6px}
+.lede{font-size:19px;color:var(--muted);margin:0 0 6px}
+.meta{font-size:14px;color:var(--muted);margin-bottom:28px}
+.meta a{color:var(--muted)}
+code{font:14.5px/1.5 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;background:#E9E3D8;padding:.1em .35em;border-radius:5px}
+pre{background:#1B1613;color:#F6EFE6;padding:14px 16px;border-radius:12px;overflow-x:auto}
+pre code{background:none;padding:0;color:inherit}
+blockquote{margin:20px 0;padding:12px 16px;background:var(--card);border-left:4px solid var(--acc);border-radius:0 10px 10px 0}
+blockquote p{margin:0}
+table{width:100%;border-collapse:collapse;margin:16px 0;font-size:15px;display:block;overflow-x:auto}
+th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:700}
+.cards{display:grid;gap:14px;margin:26px 0 40px}
+.card{display:block;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px 20px;text-decoration:none;color:var(--ink)}
+.card:hover{border-color:var(--acc)}
+.card h3{margin:0 0 4px;font-size:20px}.card p{margin:0;color:var(--muted)}
+.card .tag{font-size:13px;color:var(--acc);font-weight:700;margin-bottom:4px}
+.hero{display:flex;gap:22px;align-items:center;margin-top:18px}
+.hero img{width:120px;height:120px;border-radius:50%;flex:none}
+.hero h1{margin:0 0 6px}
+@media(max-width:560px){.hero{flex-direction:column;align-items:flex-start}.hero img{width:96px;height:96px}}
+footer{margin:56px 0 40px;padding-top:18px;border-top:1px solid var(--line);font-size:14px;color:var(--muted)}
+footer a{color:var(--muted)}
+</style></head>
+<body>
+<header><div class="wrap"><img src="../../assets/avatar.png" alt=""><a class="brand" href="../../">Dumari Tech</a>
+<nav><a href="../../">Guides</a><a href="https://www.youtube.com/@dumaritech">YouTube</a></nav></div></header>
+<main class="wrap">
+<h1>Nod setup guide</h1><p class="lede">Nod is a free, open-source personal AI agent from the n8n team. It runs errands on real websites (cancel trials, chase invoices, prep calls) and asks before it acts.</p><p class="meta">Repo: <a href="https://github.com/n8n-io/nod">n8n-io/nod</a> · Updated 2026-12-02 · From the <a href="https://www.youtube.com/@dumaritech">Nod reel</a></p><p>Nod is a free, open-source personal agent made by the team behind n8n. It gets <strong>its own computer and browser</strong>, so it can finish the jobs that eat an afternoon of tabs, logins and forms, and it <strong>asks before it acts</strong> for you.</p>
+<blockquote>
+<p>Facts below were checked against the repository on December 1, 2026 (★ ~5,700, Apache-2.0). Nod calls itself a research preview: check <a href="https://nod.n8n.io/docs/">the docs</a> for the latest.</p>
+</blockquote>
+<h2>What it does</h2>
+<table>
+<thead>
+<tr>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Errands</td>
+<td>Cancels trials, chases invoices, fills out forms on real websites</td>
+</tr>
+<tr>
+<td>Daily briefs</td>
+<td>Reads your calendar and messages and writes a one-page brief for each call</td>
+</tr>
+<tr>
+<td>Watches</td>
+<td>Checks a page on your schedule and tells you only when something changes</td>
+</tr>
+<tr>
+<td>Apps</td>
+<td>Gmail, Calendar, Slack, Notion, MCP and the web</td>
+</tr>
+<tr>
+<td>Memory</td>
+<td>Remembers facts you tell it; every note is visible and editable</td>
+</tr>
+<tr>
+<td>Platforms</td>
+<td>macOS 14+ (Apple silicon or Intel); Windows 11 and Linux x64 in preview</td>
+</tr>
+<tr>
+<td>Model</td>
+<td>OpenAI, Anthropic, Gemini, OpenRouter, Bedrock, Vertex AI, Azure and 20+ more, or sign in with ChatGPT Plus or Pro</td>
+</tr>
+<tr>
+<td>Cost</td>
+<td>Nod is free; your model provider bills you directly. With an API model it shows each task's cost and stops at your monthly limit</td>
+</tr>
+</tbody>
+</table>
+<h2>Safety built in</h2>
+<ul>
+<li><strong>Asks first.</strong> The server checks each app action and each website step that can change something against your request and rules. Anything they don't cover waits for your yes.</li>
+<li><strong>Vault.</strong> Passwords, codes and cards are entered privately on the website, so the model never sees them.</li>
+<li><strong>Everything on record.</strong> Every action and sign-in shows in Usage.</li>
+<li><strong>Pick a capable model.</strong> Nod's own docs note that in 240 test decisions, top models got every one right while a smaller model let 8 unsafe actions through.</li>
+</ul>
+<h2>Step 1: Get Nod</h2>
+<ol>
+<li>Go to the <a href="https://nod.n8n.io/docs/">Nod docs</a> or the <a href="https://github.com/n8n-io/nod">GitHub repo</a> and download the app for your system (Mac is the main build; Windows and Linux are previews).</li>
+<li>Open it and connect a model: sign in with ChatGPT Plus or Pro, or paste an API key from your provider.</li>
+<li>Set a <strong>monthly limit</strong> if you use an API key.</li>
+</ol>
+<h2>Step 2: Connect your apps</h2>
+<p>Connect Gmail, Calendar, Slack or Notion from inside Nod. App connections go through a connection service that n8n hosts by default.</p>
+<h2>Step 3: Give it a first errand</h2>
+<p>Try something low-risk first:</p>
+<ul>
+<li><em>"Every morning at 7, write me a brief for each call on my calendar."</em></li>
+<li><em>"Check this pricing page every day and tell me if it changes."</em></li>
+<li><em>"Find the free trials I signed up for this month and ask me before canceling each one."</em></li>
+</ul>
+<p>Approve or decline each action card it shows you.</p>
+<h2>Good to know</h2>
+<ul>
+<li><strong>Schedules only run while your computer is on.</strong> Run Nod on an always-on Mac mini or your own server for 24/7 errands. A hosted version is planned.</li>
+<li><strong>Privacy:</strong> files, memory and saved logins stay on your machine. Nod shares basic usage data with n8n by default; turn off <em>Share usage data</em> in <strong>Settings → Privacy &amp; data</strong>.</li>
+<li><strong>It can make mistakes.</strong> It's a research preview; review what it asks to do.</li>
+</ul>
+<h2>Sources</h2>
+<ul>
+<li><a href="https://github.com/n8n-io/nod">n8n-io/nod on GitHub</a>: README (features, platforms, cost, test results). Apache-2.0.</li>
+<li><a href="https://nod.n8n.io/docs/">Nod documentation</a></li>
+<li>Test figures (98% of 226 errands finished, 0 unsafe actions in 678 runs) are the team's own results in simulated accounts, not a guarantee.</li>
+</ul>
+</main>
+<footer class="wrap">Free guides for the repos in Dumari's reels. Not affiliated with the projects covered; check each repo's README for the latest steps.
+<br><a href="../../privacy/">Privacy policy</a> · <a href="../../terms/">Terms</a> · <a href="https://www.youtube.com/@dumaritech">YouTube</a></footer>
+</body></html>
