@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AutoClip guide · Dumari Tech</title>
+<meta name="description" content="AutoClip is an open-source tool that turns long videos, links or live-stream replays into short clips with captions, covers and titles. How to install it, what stays on your computer, and the fine print.">
+<meta property="og:title" content="AutoClip guide · Dumari Tech"><meta property="og:description" content="AutoClip is an open-source tool that turns long videos, links or live-stream replays into short clips with captions, covers and titles. How to install it, what stays on your computer, and the fine print.">
+<meta property="og:image" content="https://dumaritech.github.io/assets/og.png">
+<link rel="icon" href="../../assets/avatar.png">
+<style>
+:root{--bg:#F1EDE5;--card:#FBF9F5;--ink:#0E0904;--muted:#6F6A66;--acc:#D9562A;--blue:#2D68FC;--line:#E2DCD1}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
+a{color:var(--acc)}a:hover{text-decoration-thickness:2px}
+.wrap{max-width:760px;margin:0 auto;padding:0 20px}
+header{padding:22px 0 8px}header .wrap{display:flex;align-items:center;gap:12px}
+header img{width:44px;height:44px;border-radius:50%}
+header a.brand{color:var(--ink);text-decoration:none;font-weight:800;font-size:20px;letter-spacing:-.01em}
+header nav{margin-left:auto;display:flex;gap:16px;font-size:15px}header nav a{color:var(--muted);text-decoration:none}
+header nav a:hover{color:var(--ink)}
+h1{font-size:clamp(30px,6vw,42px);line-height:1.12;letter-spacing:-.02em;margin:28px 0 10px}
+h2{font-size:24px;letter-spacing:-.01em;margin:40px 0 8px;padding-top:8px;border-top:1px solid var(--line)}
+h3{font-size:19px;margin:28px 0 6px}
+.lede{font-size:19px;color:var(--muted);margin:0 0 6px}
+.meta{font-size:14px;color:var(--muted);margin-bottom:28px}
+.meta a{color:var(--muted)}
+code{font:14.5px/1.5 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;background:#E9E3D8;padding:.1em .35em;border-radius:5px}
+pre{background:#1B1613;color:#F6EFE6;padding:14px 16px;border-radius:12px;overflow-x:auto}
+pre code{background:none;padding:0;color:inherit}
+blockquote{margin:20px 0;padding:12px 16px;background:var(--card);border-left:4px solid var(--acc);border-radius:0 10px 10px 0}
+blockquote p{margin:0}
+table{width:100%;border-collapse:collapse;margin:16px 0;font-size:15px;display:block;overflow-x:auto}
+th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:700}
+.cards{display:grid;gap:14px;margin:26px 0 40px}
+.card{display:block;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px 20px;text-decoration:none;color:var(--ink)}
+.card:hover{border-color:var(--acc)}
+.card h3{margin:0 0 4px;font-size:20px}.card p{margin:0;color:var(--muted)}
+.card .tag{font-size:13px;color:var(--acc);font-weight:700;margin-bottom:4px}
+.hero{display:flex;gap:22px;align-items:center;margin-top:18px}
+.hero img{width:120px;height:120px;border-radius:50%;flex:none}
+.hero h1{margin:0 0 6px}
+@media(max-width:560px){.hero{flex-direction:column;align-items:flex-start}.hero img{width:96px;height:96px}}
+footer{margin:56px 0 40px;padding-top:18px;border-top:1px solid var(--line);font-size:14px;color:var(--muted)}
+footer a{color:var(--muted)}
+</style></head>
+<body>
+<header><div class="wrap"><img src="../../assets/avatar.png" alt=""><a class="brand" href="../../">Dumari Tech</a>
+<nav><a href="../../">Guides</a><a href="https://www.youtube.com/@dumaritech">YouTube</a></nav></div></header>
+<main class="wrap">
+<h1>AutoClip guide</h1><p class="lede">AutoClip is an open-source tool that turns long videos, links or live-stream replays into short clips with captions, covers and titles. How to install it, what stays on your computer, and the fine print.</p><p class="meta">Repo: <a href="https://github.com/zhouxiaoka/autoclip">zhouxiaoka/autoclip</a> · Updated 2026-12-04 · From the <a href="https://www.youtube.com/@dumaritech">AutoClip reel</a></p><p>AutoClip turns long videos, links or live-stream replays into short clips for TikTok, YouTube Shorts, Reels and other platforms. It finds the moments, adds captions, and generates covers and titles. You can run it as a desktop app, a command-line tool, or an MCP server that your AI agent can call. The README says cutting and rendering run locally.</p>
+<blockquote>
+<p>Facts below were checked against the repository README on December 4, 2026 (about 21,700 GitHub stars, MIT license). It was also on Trendshift's weekly trending list for Nov 23 to 29, 2026.</p>
+</blockquote>
+<h2>Only clip what you have rights to</h2>
+<p>Use AutoClip on videos you made or have permission to reuse. Cutting up someone else's video and reposting it can break copyright and platform rules, whatever tool you use.</p>
+<h2>What you need</h2>
+<ul>
+<li><strong>Desktop app:</strong> an Apple silicon Mac or a Windows 10/11 x64 PC. Python and FFmpeg are bundled. Download the installer from the project's GitHub Releases page.</li>
+<li><strong>Command line or MCP server:</strong> Python 3.10 or newer (3.11 recommended) and FFmpeg.</li>
+<li><strong>Docker:</strong> Docker and Compose v2 also work, with a web UI at <code>http://localhost:3000</code>.</li>
+<li><strong>API keys:</strong> the core doesn't need a paid key. Cloud analysis, cloud transcription and AI covers use your own API keys at the provider's rates.</li>
+<li><strong>GPU:</strong> the README doesn't state a requirement.</li>
+</ul>
+<h2>Install</h2>
+<p><strong>Command line / MCP server:</strong></p>
+<pre><code class="language-bash">uvx autoclip-mcp
+</code></pre>
+<p>or</p>
+<pre><code class="language-bash">pip install autoclip-mcp
+</code></pre>
+<p><strong>Add it to Claude Code as a tool:</strong></p>
+<pre><code class="language-bash">claude mcp add autoclip -- uvx autoclip-mcp
+</code></pre>
+<h2>Privacy: what leaves your computer</h2>
+<ul>
+<li>Local Whisper or SenseVoice transcription and local models (Ollama, LM Studio) work offline, with no cloud key.</li>
+<li>If you pick cloud options, the README says transcript text goes to the analysis provider, vision models get sampled frames, and cloud transcription uploads audio. Check that provider's terms first.</li>
+</ul>
+<h2>The fine print</h2>
+<ul>
+<li><strong>Unsigned desktop builds.</strong> On Windows, SmartScreen shows a warning: choose <strong>More info</strong>, then <strong>Run anyway</strong>. On macOS the README gives this command to clear the quarantine flag:</li>
+</ul>
+<pre><code class="language-bash">xattr -dr com.apple.quarantine &quot;/Applications/AutoClip Desktop.app&quot;
+</code></pre>
+<ul>
+<li><strong>YouTube links:</strong> long-form videos need to be 180 seconds or longer.</li>
+<li><strong>Maintenance:</strong> the README says the project is maintained by one person with async support only, and it contains sponsor and affiliate links.</li>
+<li><strong>License:</strong> MIT.</li>
+</ul>
+<h2>Sources</h2>
+<ul>
+<li><a href="https://github.com/zhouxiaoka/autoclip">zhouxiaoka/autoclip on GitHub</a>: README (features, install commands, requirements, caveats).</li>
+<li><a href="https://trendshift.io/weekly/2026/48">Trendshift weekly trending, Nov 23 to 29, 2026</a>.</li>
+</ul>
+</main>
+<footer class="wrap">Free guides for the repos in Dumari's reels. Not affiliated with the projects covered; check each repo's README for the latest steps.
+<br><a href="../../privacy/">Privacy policy</a> · <a href="../../terms/">Terms</a> · <a href="https://www.youtube.com/@dumaritech">YouTube</a></footer>
+</body></html>
