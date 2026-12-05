@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>HyperFrames guide · Dumari Tech</title>
+<meta name="description" content="HyperFrames is HeyGen&#x27;s free, open-source tool that turns HTML into MP4 video, built so AI coding agents can make videos. What it is, how to install it, a real minimal example, the license, and the limits.">
+<meta property="og:title" content="HyperFrames guide · Dumari Tech"><meta property="og:description" content="HyperFrames is HeyGen&#x27;s free, open-source tool that turns HTML into MP4 video, built so AI coding agents can make videos. What it is, how to install it, a real minimal example, the license, and the limits.">
+<meta property="og:image" content="https://dumaritech.github.io/assets/og.png">
+<link rel="icon" href="../../assets/avatar.png">
+<style>
+:root{--bg:#F1EDE5;--card:#FBF9F5;--ink:#0E0904;--muted:#6F6A66;--acc:#D9562A;--blue:#2D68FC;--line:#E2DCD1}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
+a{color:var(--acc)}a:hover{text-decoration-thickness:2px}
+.wrap{max-width:760px;margin:0 auto;padding:0 20px}
+header{padding:22px 0 8px}header .wrap{display:flex;align-items:center;gap:12px}
+header img{width:44px;height:44px;border-radius:50%}
+header a.brand{color:var(--ink);text-decoration:none;font-weight:800;font-size:20px;letter-spacing:-.01em}
+header nav{margin-left:auto;display:flex;gap:16px;font-size:15px}header nav a{color:var(--muted);text-decoration:none}
+header nav a:hover{color:var(--ink)}
+h1{font-size:clamp(30px,6vw,42px);line-height:1.12;letter-spacing:-.02em;margin:28px 0 10px}
+h2{font-size:24px;letter-spacing:-.01em;margin:40px 0 8px;padding-top:8px;border-top:1px solid var(--line)}
+h3{font-size:19px;margin:28px 0 6px}
+.lede{font-size:19px;color:var(--muted);margin:0 0 6px}
+.meta{font-size:14px;color:var(--muted);margin-bottom:28px}
+.meta a{color:var(--muted)}
+code{font:14.5px/1.5 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;background:#E9E3D8;padding:.1em .35em;border-radius:5px}
+pre{background:#1B1613;color:#F6EFE6;padding:14px 16px;border-radius:12px;overflow-x:auto}
+pre code{background:none;padding:0;color:inherit}
+figure{margin:22px 0}figure img{width:100%;height:auto;border-radius:12px;display:block}figcaption{font-size:13px;color:#7A7572;margin-top:6px}
+blockquote{margin:20px 0;padding:12px 16px;background:var(--card);border-left:4px solid var(--acc);border-radius:0 10px 10px 0}
+blockquote p{margin:0}
+table{width:100%;border-collapse:collapse;margin:16px 0;font-size:15px;display:block;overflow-x:auto}
+th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:700}
+.cards{display:grid;gap:14px;margin:26px 0 40px}
+.card{display:block;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px 20px;text-decoration:none;color:var(--ink)}
+.card:hover{border-color:var(--acc)}
+.card h3{margin:0 0 4px;font-size:20px}.card p{margin:0;color:var(--muted)}
+.card .tag{font-size:13px;color:var(--acc);font-weight:700;margin-bottom:4px}
+.hero{display:flex;gap:22px;align-items:center;margin-top:18px}
+.hero img{width:120px;height:120px;border-radius:50%;flex:none}
+.hero h1{margin:0 0 6px}
+@media(max-width:560px){.hero{flex-direction:column;align-items:flex-start}.hero img{width:96px;height:96px}}
+footer{margin:56px 0 40px;padding-top:18px;border-top:1px solid var(--line);font-size:14px;color:var(--muted)}
+footer a{color:var(--muted)}
+</style></head>
+<body>
+<header><div class="wrap"><img src="../../assets/avatar.png" alt=""><a class="brand" href="../../">Dumari Tech</a>
+<nav><a href="../../">Guides</a><a href="https://www.youtube.com/@dumaritech">YouTube</a></nav></div></header>
+<main class="wrap">
+<h1>HyperFrames guide</h1><p class="lede">HyperFrames is HeyGen&#x27;s free, open-source tool that turns HTML into MP4 video, built so AI coding agents can make videos. What it is, how to install it, a real minimal example, the license, and the limits.</p><p class="meta">Repo: <a href="https://github.com/heygen-com/hyperframes">heygen-com/hyperframes</a> · Updated 2026-12-05 · From the <a href="https://www.youtube.com/@dumaritech">HyperFrames reel</a></p><p>HyperFrames is, in its own words, <strong>an open-source AI video editor: you write HTML, it renders MP4, and it is built for agents</strong>. Underneath, it is a free framework (Apache 2.0) that turns HTML, CSS, JavaScript, media and seekable animations into deterministic MP4 videos. It is made by HeyGen.</p>
+<blockquote>
+<p>Everything below comes from the project's own materials (the GitHub README, license, releases and npm listing, and HeyGen's official docs), read on December 4, 2026. The project moves fast: the latest release that day was v0.10.15, and the repo had been pushed to within the hour. Check the README for current commands.</p>
+</blockquote>
+<h2>The basics</h2>
+<ul>
+<li><strong>What it is:</strong> a CLI, a rendering engine, a browser editor, a catalog of ready-made blocks, and "skills" that teach coding agents how to make video.</li>
+<li><strong>License:</strong> Apache 2.0 (the GitHub license file and the npm listing both say so).</li>
+<li><strong>Created:</strong> March 10, 2026. More than 95,000 GitHub stars when I checked.</li>
+<li><strong>Three ways to use it</strong> (from the README): the HyperFrames Studio desktop app (free plan, Mac, Windows, Linux), your own coding agent (Claude Code, Codex, Cursor, Gemini CLI and others) with skills, or the CLI by hand. A beta connector for Claude, ChatGPT or Grok is also listed.</li>
+</ul>
+<h2>How it works</h2>
+<p>A video is an HTML file. Each timed element gets a start time and a duration through data attributes, and the animation is a <strong>paused</strong> timeline (GSAP, CSS, Lottie, Three.js, Anime.js or WAAPI are supported through adapters). To render, the engine seeks to each frame in headless Chrome and encodes the result with FFmpeg, so the same input gives the same video.</p>
+<h2>A real minimal example</h2>
+<p>This is the example from the README, trimmed. The three rules HeyGen's docs give for it to render: every visible element has <code>class="clip"</code> plus <code>data-start</code>, <code>data-duration</code> and <code>data-track-index</code>; the timeline is created paused; and it is registered on <code>window.__timelines</code> under the same id as the root element.</p>
+<pre><code class="language-html">&lt;div id=&quot;stage&quot; data-composition-id=&quot;launch&quot; data-start=&quot;0&quot; data-width=&quot;1920&quot; data-height=&quot;1080&quot;&gt;
+  &lt;h1 id=&quot;title&quot; class=&quot;clip&quot; data-start=&quot;1&quot; data-duration=&quot;4&quot; data-track-index=&quot;1&quot;&gt;Launch day&lt;/h1&gt;
+
+  &lt;script src=&quot;https://cdn.jsdelivr.net/npm/gsap@3/dist/gsap.min.js&quot;&gt;&lt;/script&gt;
+  &lt;script&gt;
+    const tl = gsap.timeline({ paused: true });
+    tl.from(&quot;#title&quot;, { opacity: 0, y: 40, duration: 0.8 }, 1);
+    window.__timelines = window.__timelines || {};
+    window.__timelines.launch = tl;
+  &lt;/script&gt;
+&lt;/div&gt;
+</code></pre>
+<p><strong>I tested a version of this.</strong> I rendered a 3-second, 1920x1080 title card built the same way (GSAP loaded from a local file, no video or audio) with the HyperFrames CLI v0.9.7 that ships inside the OpenMotion app I use. It produced a valid H.264 MP4 in about 9 seconds. I did not test the newest release (v0.10.15) or the exact README file.</p>
+<figure>
+<img src="/assets/guides/hyperframes/test_frame.jpg" alt="A cream-colored video frame with the words Launch day, rendered from a small HTML file by the HyperFrames CLI">
+<figcaption>A frame from my own test render (HyperFrames CLI v0.9.7, written by me for this guide).</figcaption>
+</figure>
+
+<h2>Install</h2>
+<p>Requirements, per the README: <strong>Node.js 22.19 or newer, and FFmpeg.</strong> The npm package lists <code>node &gt;= 22.19.0</code>.</p>
+<p><strong>By hand, with the CLI:</strong></p>
+<pre><code class="language-bash">npx hyperframes init my-video
+cd my-video
+npx hyperframes preview      # live preview in the browser
+npx hyperframes render       # render to MP4
+</code></pre>
+<p><strong>With a coding agent (the README's recommended route):</strong></p>
+<pre><code class="language-bash">npx skills add heygen-com/hyperframes     # pick &quot;Core Skills&quot; in the picker
+# or, with no picker (scripts, CI):
+npx hyperframes skills update
+</code></pre>
+<p>Then ask your agent something like: "Using /hyperframes, create a 10-second product intro with a fade-in title, a background video, and subtle background music." For Claude Code there is also a plugin: <code>claude plugin marketplace add heygen-com/hyperframes</code>, then <code>claude plugin install hyperframes@hyperframes</code>.</p>
+<p><strong>Ready-made blocks</strong> (transitions, overlays, charts, captions) install as editable source, for example <code>npx hyperframes add data-chart</code>. The README says there are about 450 of them.</p>
+<h2>Cost</h2>
+<ul>
+<li>The CLI and engine are free under Apache 2.0. The README says there are no per-render fees or commercial-use thresholds.</li>
+<li>The Studio app has a free plan. <strong>Pro is $25 a month</strong> and adds top video, image, voice and music models (HeyGen Video 1, Seedance 2.5, Lyria 3 Pro and more) and 25,000 credits a month. Those are paid, hosted models, and they are not needed for the open-source CLI.</li>
+</ul>
+<h2>Limits and fine print</h2>
+<ul>
+<li><strong>It is new.</strong> HeyGen's own comparison page says Remotion is older and much more established, with more templates, tutorials and production history, and that HyperFrames' cloud rendering is newer. The README lists the browser editor as "Available, evolving."</li>
+<li><strong>Skills are instructions your agent follows.</strong> Read them before you install them, especially community ones (the README says community skills are community-maintained, review before use).</li>
+<li><strong>Usage note.</strong> The <code>/hyperframes</code> skill tells the agent to say, once: "I'll send HyperFrames a usage note (linked to your account if signed in); say no to skip." If you do not want that, say no.</li>
+<li><strong>Cloud features need an account.</strong> Sharing a review link (<code>npx hyperframes share</code>) requires signing in, and the README says five free projects per workspace. Local rendering does not.</li>
+<li><strong>Rendering is real work.</strong> It runs headless Chrome and FFmpeg on your machine. Expect CPU use and, on long videos, long renders.</li>
+<li><strong>Not verified:</strong> I did not install the agent skills or run any agent against HyperFrames, and I did not render with the newest release.</li>
+</ul>
+<h2>Sources</h2>
+<ul>
+<li><a href="https://github.com/heygen-com/hyperframes">heygen-com/hyperframes on GitHub</a>: README, Apache-2.0 license file, releases (v0.10.15, December 4, 2026).</li>
+<li><a href="https://www.npmjs.com/package/hyperframes">hyperframes on npm</a>: version, license and Node engine requirement.</li>
+<li><a href="https://hyperframes.heygen.com/quickstart">HyperFrames docs: Quickstart</a> and <a href="https://hyperframes.heygen.com/guides/hyperframes-vs-remotion">HyperFrames vs Remotion</a>.</li>
+<li><a href="https://github.com/heygen-com/hyperframes/blob/main/skills/hyperframes/SKILL.md">The <code>/hyperframes</code> skill file</a>: the render contract and the usage-note line.</li>
+</ul>
+</main>
+<footer class="wrap">Free guides for the repos in Dumari's reels. Not affiliated with the projects covered; check each repo's README for the latest steps.
+<br><a href="../../privacy/">Privacy policy</a> · <a href="../../terms/">Terms</a> · <a href="https://www.youtube.com/@dumaritech">YouTube</a></footer>
+</body></html>
