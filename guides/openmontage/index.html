@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>OpenMontage guide · Dumari Tech</title>
+<meta name="description" content="OpenMontage is a free, open-source system that turns your AI coding assistant into a video production studio. What it is, the requirements, the free zero-key path, a real 15-second test (setup 32 s, run about 9 min), the gotchas I hit, the license, and the limits.">
+<meta property="og:title" content="OpenMontage guide · Dumari Tech"><meta property="og:description" content="OpenMontage is a free, open-source system that turns your AI coding assistant into a video production studio. What it is, the requirements, the free zero-key path, a real 15-second test (setup 32 s, run about 9 min), the gotchas I hit, the license, and the limits.">
+<meta property="og:image" content="https://dumaritech.github.io/assets/og.png">
+<link rel="icon" href="../../assets/avatar.png">
+<style>
+:root{--bg:#F1EDE5;--card:#FBF9F5;--ink:#0E0904;--muted:#6F6A66;--acc:#D9562A;--blue:#2D68FC;--line:#E2DCD1}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
+a{color:var(--acc)}a:hover{text-decoration-thickness:2px}
+.wrap{max-width:760px;margin:0 auto;padding:0 20px}
+header{padding:22px 0 8px}header .wrap{display:flex;align-items:center;gap:12px}
+header img{width:44px;height:44px;border-radius:50%}
+header a.brand{color:var(--ink);text-decoration:none;font-weight:800;font-size:20px;letter-spacing:-.01em}
+header nav{margin-left:auto;display:flex;gap:16px;font-size:15px}header nav a{color:var(--muted);text-decoration:none}
+header nav a:hover{color:var(--ink)}
+h1{font-size:clamp(30px,6vw,42px);line-height:1.12;letter-spacing:-.02em;margin:28px 0 10px}
+h2{font-size:24px;letter-spacing:-.01em;margin:40px 0 8px;padding-top:8px;border-top:1px solid var(--line)}
+h3{font-size:19px;margin:28px 0 6px}
+.lede{font-size:19px;color:var(--muted);margin:0 0 6px}
+.meta{font-size:14px;color:var(--muted);margin-bottom:28px}
+.meta a{color:var(--muted)}
+code{font:14.5px/1.5 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;background:#E9E3D8;padding:.1em .35em;border-radius:5px}
+pre{background:#1B1613;color:#F6EFE6;padding:14px 16px;border-radius:12px;overflow-x:auto}
+pre code{background:none;padding:0;color:inherit}
+figure{margin:22px 0}figure img{width:100%;height:auto;border-radius:12px;display:block}figcaption{font-size:13px;color:#7A7572;margin-top:6px}
+blockquote{margin:20px 0;padding:12px 16px;background:var(--card);border-left:4px solid var(--acc);border-radius:0 10px 10px 0}
+blockquote p{margin:0}
+table{width:100%;border-collapse:collapse;margin:16px 0;font-size:15px;display:block;overflow-x:auto}
+th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:700}
+.cards{display:grid;gap:14px;margin:26px 0 40px}
+.card{display:block;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px 20px;text-decoration:none;color:var(--ink)}
+.card:hover{border-color:var(--acc)}
+.card h3{margin:0 0 4px;font-size:20px}.card p{margin:0;color:var(--muted)}
+.card .tag{font-size:13px;color:var(--acc);font-weight:700;margin-bottom:4px}
+.hero{display:flex;gap:22px;align-items:center;margin-top:18px}
+.hero img{width:120px;height:120px;border-radius:50%;flex:none}
+.hero h1{margin:0 0 6px}
+@media(max-width:560px){.hero{flex-direction:column;align-items:flex-start}.hero img{width:96px;height:96px}}
+footer{margin:56px 0 40px;padding-top:18px;border-top:1px solid var(--line);font-size:14px;color:var(--muted)}
+footer a{color:var(--muted)}
+</style></head>
+<body>
+<header><div class="wrap"><img src="../../assets/avatar.png" alt=""><a class="brand" href="../../">Dumari Tech</a>
+<nav><a href="../../">Guides</a><a href="https://www.youtube.com/@dumaritech">YouTube</a></nav></div></header>
+<main class="wrap">
+<h1>OpenMontage guide</h1><p class="lede">OpenMontage is a free, open-source system that turns your AI coding assistant into a video production studio. What it is, the requirements, the free zero-key path, a real 15-second test (setup 32 s, run about 9 min), the gotchas I hit, the license, and the limits.</p><p class="meta">Repo: <a href="https://github.com/OpenMontageInc/OpenMontage">OpenMontageInc/OpenMontage</a> · Updated 2026-12-11 · From the <a href="https://www.youtube.com/@dumaritech">OpenMontage reel</a></p><p>OpenMontage describes itself as the world's first open-source, agentic video production system: you open the project in an AI coding assistant (Claude Code, Cursor, Copilot, Windsurf or Codex), tell it what video you want, and the assistant runs a pipeline of research, script, assets, editing and rendering.</p>
+<blockquote>
+<p>Facts about the project come from its README and GitHub page, read on December 11, 2026. The test results are my own, from one run of commit <code>ba0f204</code> (December 1, 2026) on a single machine. The project moves fast, so check the README for current commands.</p>
+</blockquote>
+<h2>The basics</h2>
+<ul>
+<li><strong>License:</strong> AGPL-3.0 (the GitHub license field and the README both say so). AGPL is a copyleft license, so read it before you build a product or service on top of it.</li>
+<li><strong>Popularity:</strong> about 87,000 GitHub stars on December 11, 2026 (86,000 when I first looked on December 6). The repo had been pushed to the same day.</li>
+<li><strong>Requirements (README):</strong> Python 3.10+, FFmpeg, a patched Node.js release (22.23.4+, 24.22.1+ or 26.12.1+), and an AI coding assistant. All API keys are optional.</li>
+<li><strong>Install (README):</strong> <code>git clone</code>, <code>cd OpenMontage</code>, <code>make setup</code>, then open the folder in your assistant and describe the video.</li>
+</ul>
+<h2>The free, zero-key path</h2>
+<p>The README's section "What You Get With Zero API Keys" lists Piper TTS for free offline narration, Remotion for composition, FFmpeg for encoding and mixing, and free or open footage sources (Archive.org, NASA, Wikimedia Commons; Pexels, Pixabay and Unsplash need free developer keys). Optional keys unlock more tools, and a local GPU can add free local video generation.</p>
+<h2>What I tested</h2>
+<p>I ran it on an ARM64 Linux machine (an NVIDIA GB10 box) with no API keys:</p>
+<ul>
+<li><code>make setup</code> finished in <strong>32 seconds</strong> with no errors.</li>
+<li>I gave Claude Code (headless, <code>claude -p</code>) one prompt: a 15-second vertical (1080x1920) animated explainer called "3 things an AI agent needs to make a video: script, voice, renderer", cream background, orange accent, zero paid APIs, Piper and Remotion, self-approve the checkpoints, about 35 words of narration.</li>
+<li>It succeeded in <strong>about 9 minutes</strong> (529 seconds): research 59 s, proposal 34 s, script 13 s, scene plan 18 s, assets 28 s, edit 55 s, and about 300 s for composition including four Remotion renders. Output: 15 seconds, 1080x1920, 30 fps, H.264 plus AAC, 3.9 MB. API cost was $0 (your coding assistant's own usage is separate).</li>
+<li>The agent hit and fixed several errors on its own: a research-brief schema that was rejected four times, a missing module path, a checkpoint field, validator false positives, a hard-coded subtitle font size, and one extra second of tail padding.</li>
+</ul>
+<figure><img src="../../assets/guides/openmontage/tf1.jpg" alt="Frame from the 15 second test video" loading="lazy"><figcaption>Frames from the test video: clean text cards on a cream background.</figcaption></figure>
+
+<h2>Gotchas I hit</h2>
+<ol>
+<li><strong>The Piper voice is not downloaded by <code>make setup</code>.</strong> Download it yourself, for example: <code>python -m piper.download_voices --download-dir ~/.piper/models en_US-lessac-medium</code>. The project's own tool install notes mention this, but the README's quick start does not.</li>
+<li><strong>The <code>piper</code> binary is inside <code>.venv/bin</code>.</strong> Until the virtual environment is active (or on your PATH), the preflight check shows Piper as unavailable.</li>
+<li><strong>Node must be on the PATH.</strong> In a non-interactive SSH session, <code>node</code> was not found until I loaded my Node version manager. That was my environment, not the project.</li>
+<li><strong>Captions are split evenly.</strong> The transcriber needs <code>faster-whisper</code>, which was not installed, so the captions were not force-aligned to the voice.</li>
+</ol>
+<h2>How the result looked</h2>
+<p>Clean and readable, but basic: large number-and-text cards on a soft orange gradient, a flat Piper voice, no music, a font that fell back from Inter, and one caption that faded oddly. It looks like a template rather than a designed video. I did not listen to the audio closely, and I only made one short clip, so I cannot say how longer or more complex videos turn out.</p>
+<h2>Safety notes from my skim</h2>
+<ul>
+<li><code>make setup</code> creates a virtual environment, installs Python requirements and <code>piper-tts</code>, and runs <code>npm install</code> in <code>remotion-composer</code>. I found no <code>curl | sh</code> in that path. <code>curl | bash</code> appears only in optional skill docs for third-party CLIs.</li>
+<li>I grepped for telemetry and found none, but I did not audit the roughly 50 optional provider integrations or the many npm dependencies, and <code>npx hyperframes</code> is pulled from npm at runtime. Review before running agents with broad permissions.</li>
+</ul>
+<h2>What I could not confirm</h2>
+<ul>
+<li>I did not test the paid providers, the local-GPU video generation, or the "documentary montage" free-footage pipeline.</li>
+<li>Quality on videos longer than 15 seconds is unknown.</li>
+<li>The README changed after my tested commit, so commands may differ today.</li>
+</ul>
+<h2>Sources</h2>
+<ul>
+<li>OpenMontage README: https://github.com/OpenMontageInc/OpenMontage (the old calesthio/OpenMontage address redirects here), read December 11, 2026.</li>
+<li>GitHub repo metadata (stars, license, last push), read December 11, 2026.</li>
+<li>My own test notes: one run on December 6 to 7, 2026, commit <code>ba0f204</code>.</li>
+</ul>
+</main>
+<footer class="wrap">Free guides for the repos in Dumari's reels. Not affiliated with the projects covered; check each repo's README for the latest steps.
+<br><a href="../../privacy/">Privacy policy</a> · <a href="../../terms/">Terms</a> · <a href="https://www.youtube.com/@dumaritech">YouTube</a></footer>
+</body></html>
