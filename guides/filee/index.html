@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Filee guide · Dumari Tech</title>
+<meta name="description" content="Filee is a free, open-source (MIT) file converter you use by dragging. What it does, how to install it, when it goes online, the add-ons some formats need, and what I have not tested.">
+<meta property="og:title" content="Filee guide · Dumari Tech"><meta property="og:description" content="Filee is a free, open-source (MIT) file converter you use by dragging. What it does, how to install it, when it goes online, the add-ons some formats need, and what I have not tested.">
+<meta property="og:image" content="https://dumaritech.github.io/assets/og.png">
+<link rel="icon" href="../../assets/avatar.png">
+<style>
+:root{--bg:#F1EDE5;--card:#FBF9F5;--ink:#0E0904;--muted:#6F6A66;--acc:#D9562A;--blue:#2D68FC;--line:#E2DCD1}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
+a{color:var(--acc)}a:hover{text-decoration-thickness:2px}
+.wrap{max-width:760px;margin:0 auto;padding:0 20px}
+header{padding:22px 0 8px}header .wrap{display:flex;align-items:center;gap:12px}
+header img{width:44px;height:44px;border-radius:50%}
+header a.brand{color:var(--ink);text-decoration:none;font-weight:800;font-size:20px;letter-spacing:-.01em}
+header nav{margin-left:auto;display:flex;gap:16px;font-size:15px}header nav a{color:var(--muted);text-decoration:none}
+header nav a:hover{color:var(--ink)}
+h1{font-size:clamp(30px,6vw,42px);line-height:1.12;letter-spacing:-.02em;margin:28px 0 10px}
+h2{font-size:24px;letter-spacing:-.01em;margin:40px 0 8px;padding-top:8px;border-top:1px solid var(--line)}
+h3{font-size:19px;margin:28px 0 6px}
+.lede{font-size:19px;color:var(--muted);margin:0 0 6px}
+.meta{font-size:14px;color:var(--muted);margin-bottom:28px}
+.meta a{color:var(--muted)}
+code{font:14.5px/1.5 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;background:#E9E3D8;padding:.1em .35em;border-radius:5px}
+pre{background:#1B1613;color:#F6EFE6;padding:14px 16px;border-radius:12px;overflow-x:auto}
+pre code{background:none;padding:0;color:inherit}
+figure{margin:22px 0}figure img{width:100%;height:auto;border-radius:12px;display:block}figcaption{font-size:13px;color:#7A7572;margin-top:6px}
+blockquote{margin:20px 0;padding:12px 16px;background:var(--card);border-left:4px solid var(--acc);border-radius:0 10px 10px 0}
+blockquote p{margin:0}
+table{width:100%;border-collapse:collapse;margin:16px 0;font-size:15px;display:block;overflow-x:auto}
+th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:700}
+.cards{display:grid;gap:14px;margin:26px 0 40px}
+.card{display:block;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px 20px;text-decoration:none;color:var(--ink)}
+.card:hover{border-color:var(--acc)}
+.card h3{margin:0 0 4px;font-size:20px}.card p{margin:0;color:var(--muted)}
+.card .tag{font-size:13px;color:var(--acc);font-weight:700;margin-bottom:4px}
+.hero{display:flex;gap:22px;align-items:center;margin-top:18px}
+.hero img{width:120px;height:120px;border-radius:50%;flex:none}
+.hero h1{margin:0 0 6px}
+@media(max-width:560px){.hero{flex-direction:column;align-items:flex-start}.hero img{width:96px;height:96px}}
+footer{margin:56px 0 40px;padding-top:18px;border-top:1px solid var(--line);font-size:14px;color:var(--muted)}
+footer a{color:var(--muted)}
+</style></head>
+<body>
+<header><div class="wrap"><img src="../../assets/avatar.png" alt=""><a class="brand" href="../../">Dumari Tech</a>
+<nav><a href="../../">Guides</a><a href="https://www.youtube.com/@dumaritech">YouTube</a></nav></div></header>
+<main class="wrap">
+<h1>Filee guide</h1><p class="lede">Filee is a free, open-source (MIT) file converter you use by dragging. What it does, how to install it, when it goes online, the add-ons some formats need, and what I have not tested.</p><p class="meta">Repo: <a href="https://github.com/KnifeLemon/Filee">KnifeLemon/Filee</a> · Updated 2026-12-16 · From the <a href="https://www.youtube.com/@dumaritech">Filee reel</a></p><p>Filee converts files on your own computer: hold a key, drag one or more files, and drop them on a format in the round menu that opens at your cursor. The result is saved next to the original.</p>
+<blockquote>
+<p><strong>I have not tried the conversions myself.</strong> Everything about features comes from the project's README and GitHub page, read on December 16, 2026. The only thing I checked directly is that the Linux ARM64 download for version 2.6.0 matches the SHA-256 value published with the release.</p>
+</blockquote>
+<h2>The basics</h2>
+<ul>
+<li><strong>License:</strong> MIT.</li>
+<li><strong>Popularity:</strong> about 37,000 GitHub stars on December 16, 2026.</li>
+<li><strong>Latest release when I looked:</strong> 2.6.0 (December 9, 2026).</li>
+<li><strong>Platforms:</strong> Windows 10/11, Linux x64 and ARM64 (Ubuntu 22.04+), and macOS 13+ as a preview.</li>
+</ul>
+<h2>Install</h2>
+<p>Download from the official releases page: https://github.com/KnifeLemon/Filee/releases/latest</p>
+<p>On Windows you can also use WinGet:</p>
+<pre><code class="language-powershell">winget install KnifeLemon.Filee
+</code></pre>
+<ul>
+<li>The README says Windows releases are code-signed, and that SmartScreen can still warn about a new release.</li>
+<li>The macOS build is not notarized, so you have to allow the first start in Privacy &amp; Security.</li>
+<li>On Linux, unpack the package and run <code>./install.sh</code> (needs Python 3). Drag gestures need X11; on Wayland use the drop zone or the right-click menu.</li>
+</ul>
+<h2>Using it</h2>
+<ol>
+<li>Hold <strong>Ctrl</strong> (<strong>Option</strong> on macOS), drag your files.</li>
+<li>Drop them on a format in the round menu.</li>
+<li>Find the new file next to the original.</li>
+</ol>
+<p>There is also a command line: <code>filee convert photo.heic --to jpg</code>.</p>
+<h2>Formats and add-ons</h2>
+<p>The project lists 270 formats, including images and camera RAW, PDF (merge, split, compress), Word, Excel, PowerPoint, e-books, archives and 3D models. It says these work without Office or LibreOffice. Some conversions need an optional add-on that is downloaded only when you install it: FFmpeg (video and audio), LibreOffice, Ghostscript, Pandoc or calibre.</p>
+<h2>Privacy</h2>
+<p>The project's privacy policy says files are never uploaded and that it collects no usage data and sends no telemetry. It does connect to the internet to check for updates (you can turn this off in Settings, About), to download updates and add-ons or OCR languages you choose, to show the online preset gallery, to fetch a link you drag onto it, and when you click a link. I did not monitor its network traffic to verify this.</p>
+<h2>What I could not confirm</h2>
+<ul>
+<li>Speed and conversion quality: not tested.</li>
+<li>The privacy statements: taken from the project, not audited.</li>
+<li>Some Windows 10 PCs that have not been updated for a long time may not start the app; the README describes the fix.</li>
+</ul>
+<h2>Sources</h2>
+<ul>
+<li>README and privacy policy: https://github.com/KnifeLemon/Filee (read December 16, 2026).</li>
+<li>GitHub repo metadata (stars, license, releases), read December 16, 2026.</li>
+</ul>
+</main>
+<footer class="wrap">Free guides for the repos in Dumari's reels. Not affiliated with the projects covered; check each repo's README for the latest steps.
+<br><a href="../../privacy/">Privacy policy</a> · <a href="../../terms/">Terms</a> · <a href="https://www.youtube.com/@dumaritech">YouTube</a></footer>
+</body></html>
