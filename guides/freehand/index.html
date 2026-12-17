@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Freehand guide · Dumari Tech</title>
+<meta name="description" content="Freehand is a free, open-source (MIT) agent harness from Microsoft Research that gives the AI model one bash tool and lets it decide the rest. What it is, how to install it, what you still pay for, the security warning, and what I have not tested.">
+<meta property="og:title" content="Freehand guide · Dumari Tech"><meta property="og:description" content="Freehand is a free, open-source (MIT) agent harness from Microsoft Research that gives the AI model one bash tool and lets it decide the rest. What it is, how to install it, what you still pay for, the security warning, and what I have not tested.">
+<meta property="og:image" content="https://dumaritech.github.io/assets/og.png">
+<link rel="icon" href="../../assets/avatar.png">
+<style>
+:root{--bg:#F1EDE5;--card:#FBF9F5;--ink:#0E0904;--muted:#6F6A66;--acc:#D9562A;--blue:#2D68FC;--line:#E2DCD1}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
+a{color:var(--acc)}a:hover{text-decoration-thickness:2px}
+.wrap{max-width:760px;margin:0 auto;padding:0 20px}
+header{padding:22px 0 8px}header .wrap{display:flex;align-items:center;gap:12px}
+header img{width:44px;height:44px;border-radius:50%}
+header a.brand{color:var(--ink);text-decoration:none;font-weight:800;font-size:20px;letter-spacing:-.01em}
+header nav{margin-left:auto;display:flex;gap:16px;font-size:15px}header nav a{color:var(--muted);text-decoration:none}
+header nav a:hover{color:var(--ink)}
+h1{font-size:clamp(30px,6vw,42px);line-height:1.12;letter-spacing:-.02em;margin:28px 0 10px}
+h2{font-size:24px;letter-spacing:-.01em;margin:40px 0 8px;padding-top:8px;border-top:1px solid var(--line)}
+h3{font-size:19px;margin:28px 0 6px}
+.lede{font-size:19px;color:var(--muted);margin:0 0 6px}
+.meta{font-size:14px;color:var(--muted);margin-bottom:28px}
+.meta a{color:var(--muted)}
+code{font:14.5px/1.5 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;background:#E9E3D8;padding:.1em .35em;border-radius:5px}
+pre{background:#1B1613;color:#F6EFE6;padding:14px 16px;border-radius:12px;overflow-x:auto}
+pre code{background:none;padding:0;color:inherit}
+figure{margin:22px 0}figure img{width:100%;height:auto;border-radius:12px;display:block}figcaption{font-size:13px;color:#7A7572;margin-top:6px}
+blockquote{margin:20px 0;padding:12px 16px;background:var(--card);border-left:4px solid var(--acc);border-radius:0 10px 10px 0}
+blockquote p{margin:0}
+table{width:100%;border-collapse:collapse;margin:16px 0;font-size:15px;display:block;overflow-x:auto}
+th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:700}
+.cards{display:grid;gap:14px;margin:26px 0 40px}
+.card{display:block;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px 20px;text-decoration:none;color:var(--ink)}
+.card:hover{border-color:var(--acc)}
+.card h3{margin:0 0 4px;font-size:20px}.card p{margin:0;color:var(--muted)}
+.card .tag{font-size:13px;color:var(--acc);font-weight:700;margin-bottom:4px}
+.hero{display:flex;gap:22px;align-items:center;margin-top:18px}
+.hero img{width:120px;height:120px;border-radius:50%;flex:none}
+.hero h1{margin:0 0 6px}
+@media(max-width:560px){.hero{flex-direction:column;align-items:flex-start}.hero img{width:96px;height:96px}}
+footer{margin:56px 0 40px;padding-top:18px;border-top:1px solid var(--line);font-size:14px;color:var(--muted)}
+footer a{color:var(--muted)}
+</style></head>
+<body>
+<header><div class="wrap"><img src="../../assets/avatar.png" alt=""><a class="brand" href="../../">Dumari Tech</a>
+<nav><a href="../../">Guides</a><a href="https://www.youtube.com/@dumaritech">YouTube</a></nav></div></header>
+<main class="wrap">
+<h1>Freehand guide</h1><p class="lede">Freehand is a free, open-source (MIT) agent harness from Microsoft Research that gives the AI model one bash tool and lets it decide the rest. What it is, how to install it, what you still pay for, the security warning, and what I have not tested.</p><p class="meta">Repo: <a href="https://github.com/microsoft/FreeHand">microsoft/FreeHand</a> · Updated 2026-12-17 · From the <a href="https://www.youtube.com/@dumaritech">Freehand reel</a></p><p>Freehand is a coding-agent harness: the program that sits between you and an AI model and lets the model read files and run commands. Most harnesses add many preset tools and long prompts. Freehand gives the model about 200 words of description, one <code>bash</code> tool and control over its own context, plus a meter that shows context size, cost and time after each turn.</p>
+<blockquote>
+<p><strong>I have not tried Freehand myself.</strong> Everything here comes from the project's README, its docs, its project page and its PyPI listing, read on December 17, 2026. I did not install or run it. The benchmark numbers are the authors' own and I did not reproduce any of them.</p>
+</blockquote>
+<h2>The basics</h2>
+<ul>
+<li><strong>License:</strong> MIT.</li>
+<li><strong>Popularity:</strong> about 12,900 GitHub stars on December 17, 2026. The repository was created on November 17, 2026, so it is very new.</li>
+<li><strong>Maintainer:</strong> the <code>microsoft</code> GitHub organization (Microsoft Research, AgentOpt series).</li>
+<li><strong>Status:</strong> the README calls it alpha. Latest PyPI release when I looked: 0.1.5 (December 9, 2026). Latest GitHub release: v0.1.5, marked as a pre-release.</li>
+<li><strong>Platforms:</strong> macOS and Linux. The CLI and web interface also run in Linux under WSL2. Native Windows is listed as "coming soon". A desktop app is in beta.</li>
+</ul>
+<h2>Install</h2>
+<p>From PyPI (Python 3.10+):</p>
+<pre><code class="language-bash">pip install freehand-ai
+</code></pre>
+<p>Or with uv: <code>uv tool install freehand-ai</code>. The README also offers an install script that you pipe into <code>sh</code>; I would read a script like that before running it. Then:</p>
+<pre><code class="language-bash">freehand login
+cd your/project
+freehand
+</code></pre>
+<h2>It is free, but the model is not</h2>
+<p>Freehand does not include a model. The docs list these ways to sign in:</p>
+<ul>
+<li><strong>ChatGPT Plus or Pro</strong> with <code>freehand login</code> (the default provider is OpenAI).</li>
+<li><strong>An API key</strong> for OpenAI, Anthropic, Azure, Bedrock, Vertex AI or any OpenAI-compatible Chat Completions endpoint.</li>
+<li>Claude <strong>subscriptions cannot be used</strong>; Claude models need an API key.</li>
+</ul>
+<p>API usage is billed by the provider, so "free software" does not mean free to run.</p>
+<h2>The authors' results, and the catch</h2>
+<p>The README says that across 11 settings (five benchmarks with three frontier models) Freehand had the highest score and lowest cost in every one. One example from its table, Terminal-Bench 4 with Claude Opus 5.5: Freehand 61.9% at $3.38 per task, Claude Code 54.9% at $4.91.</p>
+<p>The same README says the order reverses with lower-tier models. With Claude Sonnet 5.5 on Terminal-Bench 4, Claude Code scored 41.6% against Freehand's 34.9%. The project says Freehand is built for frontier models.</p>
+<p>I have not reproduced these results. They come from a paper by the project's own authors (arXiv 2612.02442).</p>
+<h2>Security: read this before using it</h2>
+<p>The project is direct about it: <strong>Freehand has no sandbox and no approval prompts.</strong> Every command the model runs executes as you, with access to your files, network, credentials and environment variables. Repository content is untrusted input and can try to steer the model (prompt injection). The docs recommend a container or VM for code you do not trust and ship a Dockerfile for it (docs/container.md). Sessions are stored as plain text in <code>~/.freehand/sessions/</code> and can contain any secret a command printed.</p>
+<p>The README says there is no telemetry, and the docs list the few external requests it does make (your model provider, MCP servers you add, favicons in the web and desktop interfaces, and update checks in the desktop app). I did not monitor its network traffic.</p>
+<h2>What I could not confirm</h2>
+<ul>
+<li>Whether it installs and runs cleanly: not tested.</li>
+<li>The benchmark scores: authors' numbers, not reproduced.</li>
+<li>The privacy and security statements: taken from the project's docs, not audited.</li>
+</ul>
+<h2>Sources</h2>
+<ul>
+<li>README and docs: https://github.com/microsoft/FreeHand (read December 17, 2026).</li>
+<li>Project page: https://microsoft.github.io/FreeHand/</li>
+<li>Paper: https://arxiv.org/abs/2612.02442</li>
+<li>PyPI: https://pypi.org/project/freehand-ai/</li>
+<li>GitHub repo metadata (stars, license, releases), read December 17, 2026.</li>
+</ul>
+</main>
+<footer class="wrap">Free guides for the repos in Dumari's reels. Not affiliated with the projects covered; check each repo's README for the latest steps.
+<br><a href="../../privacy/">Privacy policy</a> · <a href="../../terms/">Terms</a> · <a href="https://www.youtube.com/@dumaritech">YouTube</a></footer>
+</body></html>
