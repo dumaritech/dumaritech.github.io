@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Rattle guide · Dumari Tech</title>
+<meta name="description" content="Rattle is Anthropic&#x27;s new open-source (Apache-2.0), Rust-like language where code can be proven correct with math. What it is, what you need to try it, the limits the project states, and what I have not tested.">
+<meta property="og:title" content="Rattle guide · Dumari Tech"><meta property="og:description" content="Rattle is Anthropic&#x27;s new open-source (Apache-2.0), Rust-like language where code can be proven correct with math. What it is, what you need to try it, the limits the project states, and what I have not tested.">
+<meta property="og:image" content="https://dumaritech.github.io/assets/og.png">
+<link rel="icon" href="../../assets/avatar.png">
+<style>
+:root{--bg:#F1EDE5;--card:#FBF9F5;--ink:#0E0904;--muted:#6F6A66;--acc:#D9562A;--blue:#2D68FC;--line:#E2DCD1}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
+a{color:var(--acc)}a:hover{text-decoration-thickness:2px}
+.wrap{max-width:760px;margin:0 auto;padding:0 20px}
+header{padding:22px 0 8px}header .wrap{display:flex;align-items:center;gap:12px}
+header img{width:44px;height:44px;border-radius:50%}
+header a.brand{color:var(--ink);text-decoration:none;font-weight:800;font-size:20px;letter-spacing:-.01em}
+header nav{margin-left:auto;display:flex;gap:16px;font-size:15px}header nav a{color:var(--muted);text-decoration:none}
+header nav a:hover{color:var(--ink)}
+h1{font-size:clamp(30px,6vw,42px);line-height:1.12;letter-spacing:-.02em;margin:28px 0 10px}
+h2{font-size:24px;letter-spacing:-.01em;margin:40px 0 8px;padding-top:8px;border-top:1px solid var(--line)}
+h3{font-size:19px;margin:28px 0 6px}
+.lede{font-size:19px;color:var(--muted);margin:0 0 6px}
+.meta{font-size:14px;color:var(--muted);margin-bottom:28px}
+.meta a{color:var(--muted)}
+code{font:14.5px/1.5 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;background:#E9E3D8;padding:.1em .35em;border-radius:5px}
+pre{background:#1B1613;color:#F6EFE6;padding:14px 16px;border-radius:12px;overflow-x:auto}
+pre code{background:none;padding:0;color:inherit}
+figure{margin:22px 0}figure img{width:100%;height:auto;border-radius:12px;display:block}figcaption{font-size:13px;color:#7A7572;margin-top:6px}
+blockquote{margin:20px 0;padding:12px 16px;background:var(--card);border-left:4px solid var(--acc);border-radius:0 10px 10px 0}
+blockquote p{margin:0}
+table{width:100%;border-collapse:collapse;margin:16px 0;font-size:15px;display:block;overflow-x:auto}
+th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:700}
+.cards{display:grid;gap:14px;margin:26px 0 40px}
+.card{display:block;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px 20px;text-decoration:none;color:var(--ink)}
+.card:hover{border-color:var(--acc)}
+.card h3{margin:0 0 4px;font-size:20px}.card p{margin:0;color:var(--muted)}
+.card .tag{font-size:13px;color:var(--acc);font-weight:700;margin-bottom:4px}
+.hero{display:flex;gap:22px;align-items:center;margin-top:18px}
+.hero img{width:120px;height:120px;border-radius:50%;flex:none}
+.hero h1{margin:0 0 6px}
+@media(max-width:560px){.hero{flex-direction:column;align-items:flex-start}.hero img{width:96px;height:96px}}
+footer{margin:56px 0 40px;padding-top:18px;border-top:1px solid var(--line);font-size:14px;color:var(--muted)}
+footer a{color:var(--muted)}
+</style></head>
+<body>
+<header><div class="wrap"><img src="../../assets/avatar.png" alt=""><a class="brand" href="../../">Dumari Tech</a>
+<nav><a href="../../">Guides</a><a href="https://www.youtube.com/@dumaritech">YouTube</a></nav></div></header>
+<main class="wrap">
+<h1>Rattle guide</h1><p class="lede">Rattle is Anthropic&#x27;s new open-source (Apache-2.0), Rust-like language where code can be proven correct with math. What it is, what you need to try it, the limits the project states, and what I have not tested.</p><p class="meta">Repo: <a href="https://github.com/anthropics/rattle">anthropics/rattle</a> · Updated 2026-12-18 · From the <a href="https://www.youtube.com/@dumaritech">Rattle reel</a></p><p>Rattle is a programming language that looks a lot like Rust. A function can carry a contract: <code>requires</code> says what must be true when it is called, and <code>ensures</code> says what it guarantees. The compiler turns these into proof obligations, and a proof assistant called AnTT checks the proofs. Anthropic published the repository on December 17, 2026.</p>
+<blockquote>
+<p><strong>I have not built or run Rattle myself.</strong> Everything here comes from the repository's README files and threat model, read on December 18, 2026. Benchmark figures are the authors' own.</p>
+</blockquote>
+<h2>The basics</h2>
+<ul>
+<li><strong>License:</strong> Apache-2.0, except where a folder's notice says otherwise.</li>
+<li><strong>Status:</strong> "Research preview. Not maintained and not accepting contributions."</li>
+<li><strong>What is in the repository:</strong> the Rattle compiler and libraries, the AnTT proof assistant, and a formal model of x86 processors and Linux processes.</li>
+<li><strong>Target:</strong> x86-64 Linux only. The language and standard library are still incomplete.</li>
+</ul>
+<h2>Why it exists</h2>
+<p>The README says the team believes formal verification is a critical technology for writing correct and secure software when language models write most of the code. With proofs, the goal is that you can trust a program without trusting whoever wrote its proofs.</p>
+<h2>What the proofs cover</h2>
+<p>For a verified build, and assuming the trusted base is correct, the threat model says every run of the program has no undefined behavior and meets <code>main</code>'s contract. The guarantees reach the x86 executable for programs without foreign code, measured against the project's model of x86 and Linux. That model is tested against real systems, not proven to match them.</p>
+<h2>Demos</h2>
+<p>The repository includes a verified compiler for a small expression language, a verified ray tracer, and a verified zlib. The authors report that their zlib decompresses whole files about 1.5x as fast as libdeflate in a preliminary benchmark.</p>
+<h2>What you need to try it</h2>
+<p>From <code>rattle/README.md</code>:</p>
+<ul>
+<li>x86-64 Linux with AVX2, 16 GiB of memory, about 10 GB of disk, network access, gcc and Bazelisk.</li>
+<li>Building the compiler from source takes four to six hours on 12 cores and needs 32 GiB of memory and rustup.</li>
+</ul>
+<pre><code class="language-bash">git clone https://github.com/anthropics/rattle
+cd rattle/rattle
+./bootstrap.sh
+</code></pre>
+<p>Read the README before running it. The project's tests run unverified programs, and the README recommends a sandbox for them.</p>
+<h2>Limits to know first</h2>
+<ul>
+<li><strong>Not security audited.</strong> The README says not to use it for deployment or for checking untrusted or malicious code.</li>
+<li><strong>Known holes.</strong> AnTT and Rattle both have them, and there may be more. The README asks you not to use either in production.</li>
+<li><strong>The contract is yours to check.</strong> A proof covers what the contract says, so a wrong contract gives a proof of the wrong thing.</li>
+<li><strong>Resources.</strong> A verified program can still abort by running out of stack or heap.</li>
+<li><strong>Trusted parts.</strong> The compiler's front end, the AnTT kernel and the final <code>rattle</code> executable are among the things you still have to trust.</li>
+</ul>
+<h2>Sources</h2>
+<ul>
+<li>Repository and README: https://github.com/anthropics/rattle</li>
+<li>Rattle folder README: https://github.com/anthropics/rattle/tree/main/rattle</li>
+<li>Threat model: https://github.com/anthropics/rattle/blob/main/rattle/docs/THREAT_MODEL.md</li>
+</ul>
+<p><em>This guide was drafted with Claude, which is made by Anthropic.</em></p>
+</main>
+<footer class="wrap">Free guides for the repos in Dumari's reels. Not affiliated with the projects covered; check each repo's README for the latest steps.
+<br><a href="../../privacy/">Privacy policy</a> · <a href="../../terms/">Terms</a> · <a href="https://www.youtube.com/@dumaritech">YouTube</a></footer>
+</body></html>
